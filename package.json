@@ -1,0 +1,11 @@
+
+{
+  "name": "sdm-grand-lodge-membership",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SDM Grand Lodge Online Membership Application",
+  "dependencies": {
+    "pdfkit": "^0.16.0",
+    "resend": "^4.8.0"
+  }
+}
