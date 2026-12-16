@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SDM Grand Lodge | Petition for Membership</title>
+<title>FREEMASONRY GRAND LODGE (SDM) | Petition for Membership</title>
 <style>
 :root {
   --gold: #b89550;
@@ -36,8 +36,9 @@ header {
   margin-bottom: 25px;
 }
 .logo {
-  width: 115px;
-  height: 115px;
+  width: 250px;
+  height: 250px;
+  max-width: 100%;
   object-fit: contain;
   margin-bottom: 12px;
 }
@@ -164,9 +165,18 @@ footer {
 }
 #status.error { display:block; background:#fff0f0; color:#a00000; }
 #status.success { display:block; background:#edf8ef; color:#17652b; }
+
 @media(max-width:600px) {
   .container { padding: 22px 17px; }
-  h1 { font-size: 21px; }
+  .logo {
+    width: 220px;
+    height: 220px;
+  }
+  h1 {
+    font-size: 18px;
+    letter-spacing: 1px;
+    line-height: 1.4;
+  }
 }
 </style>
 </head>
@@ -176,7 +186,7 @@ footer {
   <img class="logo"
        src="https://drive.google.com/thumbnail?id=1u-1G59-vu77qTwjlU7FGxHp38-52F2h0&sz=w1000"
        alt="SDM Grand Lodge Logo">
-  <h1>SDM GRAND LODGE</h1>
+  <h1>FREEMASONRY GRAND LODGE (SDM)</h1>
   <div class="subtitle">PETITION FOR MEMBERSHIP</div>
 </header>
 
@@ -465,4 +475,3 @@ form.addEventListener('submit', async event => {
 </script>
 </body>
 </html>
-
