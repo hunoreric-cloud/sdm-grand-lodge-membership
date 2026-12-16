@@ -1,1 +1,468 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDM Grand Lodge | Petition for Membership</title>
+<style>
+:root {
+  --gold: #b89550;
+  --black: #171717;
+  --muted: #666;
+  --line: #dedede;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 25px 14px;
+  background: #f3f1ed;
+  color: var(--black);
+  font-family: Arial, sans-serif;
+}
+.container {
+  max-width: 780px;
+  margin: auto;
+  background: white;
+  padding: 35px;
+  border: 1px solid #e4e0d7;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.06);
+}
+header {
+  text-align: center;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 22px;
+  margin-bottom: 25px;
+}
+.logo {
+  width: 115px;
+  height: 115px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+h1 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  letter-spacing: 2px;
+  margin: 5px 0;
+}
+.subtitle {
+  color: var(--gold);
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+.intro {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: center;
+  margin: 20px 0 28px;
+}
+.section {
+  margin: 28px 0;
+}
+.section h2 {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 9px;
+  margin-bottom: 18px;
+}
+.field { margin-bottom: 17px; }
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 14px;
+  background: #fff;
+}
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 1px solid var(--gold);
+  border-color: var(--gold);
+}
+.hint {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+.signature-box {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 160px;
+  touch-action: none;
+  background: #fff;
+}
+.signature-actions {
+  padding: 8px;
+  background: #f7f7f7;
+  text-align: right;
+  border-top: 1px solid var(--line);
+}
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 4px;
+  padding: 13px 22px;
+  font-weight: bold;
+}
+.clear-btn {
+  background: #e8e8e8;
+  color: #333;
+  padding: 8px 14px;
+}
+.submit-btn {
+  width: 100%;
+  background: var(--black);
+  color: white;
+  font-size: 15px;
+  margin-top: 15px;
+}
+.submit-btn:hover { background: #333; }
+.submit-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+.declaration {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #444;
+}
+footer {
+  border-top: 1px solid var(--gold);
+  margin-top: 30px;
+  padding-top: 20px;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+#status {
+  display: none;
+  padding: 13px;
+  border-radius: 4px;
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+#status.error { display:block; background:#fff0f0; color:#a00000; }
+#status.success { display:block; background:#edf8ef; color:#17652b; }
+@media(max-width:600px) {
+  .container { padding: 22px 17px; }
+  h1 { font-size: 21px; }
+}
+</style>
+</head>
+<body>
+<main class="container">
+<header>
+  <img class="logo"
+       src="https://drive.google.com/thumbnail?id=1u-1G59-vu77qTwjlU7FGxHp38-52F2h0&sz=w1000"
+       alt="SDM Grand Lodge Logo">
+  <h1>SDM GRAND LODGE</h1>
+  <div class="subtitle">PETITION FOR MEMBERSHIP</div>
+</header>
+
+<p class="intro">
+  Welcome to SDM Grand Lodge. Please complete this petition carefully
+  and provide accurate information. All required fields must be completed
+  before submission.
+</p>
+
+<form id="membershipForm">
+  <section class="section">
+    <h2>SECTION 1 — PERSONAL INFORMATION</h2>
+    <div class="field">
+      <label for="fullName">Full Name *</label>
+      <input id="fullName" required>
+    </div>
+    <div class="field">
+      <label for="dob">Date of Birth *</label>
+      <input id="dob" type="date" required>
+    </div>
+    <div class="field">
+      <label for="age">Age *</label>
+      <input id="age" type="number" min="18" max="120" required>
+    </div>
+    <div class="field">
+      <label for="occupation">Occupation *</label>
+      <input id="occupation" required>
+    </div>
+    <div class="field">
+      <label for="location">Location / Residential Address *</label>
+      <input id="location" required>
+    </div>
+    <div class="field">
+      <label for="phone">Telephone Number *</label>
+      <input id="phone" type="tel" required>
+    </div>
+    <div class="field">
+      <label for="email">Email Address *</label>
+      <input id="email" type="email" required>
+    </div>
+    <div class="field">
+      <label for="photo">Passport Photograph *</label>
+      <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+      <div class="hint">Upload a clear passport-style photograph (JPG, PNG or WEBP).</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>SECTION 2 — FAMILY BACKGROUND</h2>
+    <div class="field">
+      <label for="father">Father's Full Name *</label>
+      <input id="father" required>
+    </div>
+    <div class="field">
+      <label for="mother">Mother's Full Name *</label>
+      <input id="mother" required>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>SECTION 3 — EDUCATIONAL BACKGROUND</h2>
+    <div class="field">
+      <label for="education">Highest Level of Education *</label>
+      <select id="education" required>
+        <option value="">Select an option</option>
+        <option>Basic Education</option>
+        <option>Secondary / High School</option>
+        <option>Technical / Vocational</option>
+        <option>Diploma</option>
+        <option>Degree</option>
+        <option>Postgraduate</option>
+        <option>Other</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>SECTION 4 — PERSONAL BACKGROUND</h2>
+    <div class="field">
+      <label>Have you ever belonged to any Lodge or similar organization before? *</label>
+      <select id="previousMembership" required>
+        <option value="">Select an option</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>SECTION 5 — MEMBERSHIP INTEREST</h2>
+    <div class="field">
+      <label for="reason">Why do you want to join SDM Grand Lodge? *</label>
+      <textarea id="reason" required></textarea>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>APPLICANT'S DECLARATION</h2>
+    <p class="declaration">
+      I declare that the information provided in this petition is true
+      and complete to the best of my knowledge. I understand that
+      submission of this petition does not automatically guarantee
+      membership of SDM Grand Lodge.
+    </p>
+    <div class="field">
+      <label for="declarationName">Applicant's Full Name *</label>
+      <input id="declarationName" required>
+    </div>
+    <div class="field">
+      <label for="declarationDate">Date *</label>
+      <input id="declarationDate" type="date" required>
+    </div>
+    <div class="field">
+      <label>Applicant's Signature *</label>
+      <div class="signature-box">
+        <canvas id="signature"></canvas>
+        <div class="signature-actions">
+          <button type="button" class="clear-btn" id="clearSignature">Clear signature</button>
+        </div>
+      </div>
+      <div class="hint">Sign inside the box using your finger, mouse or stylus.</div>
+    </div>
+  </section>
+
+  <button type="submit" class="submit-btn" id="submitButton">
+    SUBMIT MEMBERSHIP PETITION
+  </button>
+  <div id="status" role="status" aria-live="polite"></div>
+</form>
+
+<footer>
+  SDM GRAND LODGE
+  <div class="subtitle" style="margin-top:8px">MAKING GOOD MEN BETTER</div>
+</footer>
+</main>
+
+<script>
+const form = document.getElementById('membershipForm');
+const canvas = document.getElementById('signature');
+const ctx = canvas.getContext('2d');
+let drawing = false;
+let hasSignature = false;
+
+function setupCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = rect.width * ratio;
+  canvas.height = rect.height * ratio;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.lineWidth = 2;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#171717';
+}
+setupCanvas();
+window.addEventListener('resize', setupCanvas);
+
+function position(event) {
+  const rect = canvas.getBoundingClientRect();
+  return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+}
+canvas.addEventListener('pointerdown', event => {
+  drawing = true;
+  hasSignature = true;
+  canvas.setPointerCapture(event.pointerId);
+  const p = position(event);
+  ctx.beginPath();
+  ctx.moveTo(p.x, p.y);
+});
+canvas.addEventListener('pointermove', event => {
+  if (!drawing) return;
+  const p = position(event);
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+});
+function stopDrawing() { drawing = false; }
+canvas.addEventListener('pointerup', stopDrawing);
+canvas.addEventListener('pointercancel', stopDrawing);
+canvas.addEventListener('pointerleave', stopDrawing);
+
+document.getElementById('clearSignature').addEventListener('click', () => {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  hasSignature = false;
+});
+
+function getValue(id) {
+  return document.getElementById(id).value.trim();
+}
+
+function resizeImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Could not read the photograph.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('The photograph could not be opened.'));
+      img.onload = () => {
+        const max = 1200;
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        const temp = document.createElement('canvas');
+        temp.width = Math.round(img.width * scale);
+        temp.height = Math.round(img.height * scale);
+        temp.getContext('2d').drawImage(img, 0, 0, temp.width, temp.height);
+        resolve(temp.toDataURL('image/jpeg', 0.78));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const status = document.getElementById('status');
+  const button = document.getElementById('submitButton');
+
+  status.className = '';
+  status.style.display = 'none';
+
+  if (!hasSignature) {
+    status.textContent = 'Please provide your signature before submitting.';
+    status.className = 'error';
+    return;
+  }
+
+  const photoFile = document.getElementById('photo').files[0];
+  if (!photoFile) {
+    status.textContent = 'Please upload your passport photograph.';
+    status.className = 'error';
+    return;
+  }
+  if (photoFile.size > 8 * 1024 * 1024) {
+    status.textContent = 'Your photograph is too large. Please choose an image under 8 MB.';
+    status.className = 'error';
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'SUBMITTING...';
+
+  try {
+    const photo = await resizeImage(photoFile);
+    const data = {
+      fullName: getValue('fullName'),
+      dob: getValue('dob'),
+      age: getValue('age'),
+      occupation: getValue('occupation'),
+      location: getValue('location'),
+      phone: getValue('phone'),
+      email: getValue('email'),
+      father: getValue('father'),
+      mother: getValue('mother'),
+      education: getValue('education'),
+      previousMembership: getValue('previousMembership'),
+      reason: getValue('reason'),
+      declarationName: getValue('declarationName'),
+      declarationDate: getValue('declarationDate'),
+      photo: photo,
+      signature: canvas.toDataURL('image/png')
+    };
+
+    const response = await fetch('/.netlify/functions/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || 'Submission failed. Please try again.');
+    }
+
+    form.reset();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    hasSignature = false;
+    status.textContent = 'Your membership petition has been submitted successfully. Thank you.';
+    status.className = 'success';
+  } catch (error) {
+    status.textContent = error.message || 'Something went wrong. Please try again.';
+    status.className = 'error';
+  } finally {
+    button.disabled = false;
+    button.textContent = 'SUBMIT MEMBERSHIP PETITION';
+  }
+});
+</script>
+</body>
+</html>
+
