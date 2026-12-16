@@ -94,6 +94,7 @@ function createPDF(data) {
     field('Full Name:', data.fullName);
     field('Date of Birth:', data.dob);
     field('Age:', data.age);
+    field('Relationship Status:', data.relationshipStatus);
     field('Occupation:', data.occupation);
     field('Location:', data.location);
     field('Telephone Number:', data.phone);
@@ -203,6 +204,7 @@ exports.handler = async function(event) {
       'fullName',
       'dob',
       'age',
+      'relationshipStatus',
       'occupation',
       'location',
       'phone',
