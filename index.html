@@ -211,6 +211,19 @@ footer {
       <label for="age">Age *</label>
       <input id="age" type="number" min="18" max="120" required>
     </div>
+
+    <div class="field">
+      <label for="relationshipStatus">Relationship Status *</label>
+      <select id="relationshipStatus" required>
+        <option value="">Select an option</option>
+        <option value="Single">Single</option>
+        <option value="Married">Married</option>
+        <option value="Divorced">Divorced</option>
+        <option value="Widowed">Widowed</option>
+        <option value="Separated">Separated</option>
+      </select>
+    </div>
+
     <div class="field">
       <label for="occupation">Occupation *</label>
       <input id="occupation" required>
@@ -433,6 +446,7 @@ form.addEventListener('submit', async event => {
       fullName: getValue('fullName'),
       dob: getValue('dob'),
       age: getValue('age'),
+      relationshipStatus: getValue('relationshipStatus'),
       occupation: getValue('occupation'),
       location: getValue('location'),
       phone: getValue('phone'),
